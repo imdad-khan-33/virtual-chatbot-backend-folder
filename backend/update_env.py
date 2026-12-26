@@ -1,7 +1,13 @@
 import os
+import sys
+
+# Usage: DEEPSEEK_API_KEY=your-openrouter-key python update_env.py
+key = os.environ.get('DEEPSEEK_API_KEY') or (sys.argv[1] if len(sys.argv) > 1 else None)
+if not key:
+    sys.exit('Set DEEPSEEK_API_KEY in your shell or pass the key as the first argument.')
 
 env_path = os.path.join('backend', '.env')
-new_key = 'DEEPSEEK_API_KEY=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'
+new_key = 'DEEPSEEK_API_KEY=' + key
 
 if os.path.exists(env_path):
     with open(env_path, 'r') as f:
